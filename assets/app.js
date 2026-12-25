@@ -17,6 +17,17 @@
     q.querySelector('.toggle').addEventListener('click',function(){setQ(q,q.querySelector('.sol').hidden);sync();});
   });
   alls.forEach(function(b){b.addEventListener('click',function(){var o=!anyOpen();qs.forEach(function(q){setQ(q,o);});sync();});});
+  // 解答預設隱藏（規則 14.4）
+  qs.forEach(function(q){setQ(q,false);});sync();
+  // 點選作答（期中頁）：期末頁的選項有 data-k，由 final_quiz.js 處理
+  if(!document.querySelector('.opts [data-k]'))qs.forEach(function(q){
+    var m=(q.querySelector('.ans strong')||q).textContent.match(/答案\s*\(([A-E])\)/),lis=[].slice.call(q.querySelectorAll('.opts li'));
+    if(!m||!lis.length)return;var fb=document.createElement('p');fb.className='mc-fb';fb.hidden=true;fb.setAttribute('role','status');q.querySelector('.opts').after(fb);
+    lis.forEach(function(li,i){var k='ABCDE'[i];li.tabIndex=0;li.setAttribute('role','button');li.classList.add('mc');
+      function pick(){lis.forEach(function(x,j){x.classList.toggle('is-key','ABCDE'[j]===m[1]);x.classList.toggle('is-wrong',x===li&&k!==m[1]);});
+        fb.hidden=false;fb.textContent=k===m[1]?'答對了！':'答錯了，你選 ('+k+')，正確答案是 ('+m[1]+')。';setQ(q,true);sync();}
+      li.addEventListener('click',pick);li.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});});
+  });
   // 列印時一律展開
   window.addEventListener('beforeprint',function(){qs.forEach(function(q){q.dataset.was=q.querySelector('.sol').hidden?'0':'1';setQ(q,true);});});
   window.addEventListener('afterprint',function(){qs.forEach(function(q){setQ(q,q.dataset.was!=='0');});sync();});

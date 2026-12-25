@@ -104,3 +104,6 @@ footer{text-align:center;margin:10px 0 80px;font-size:13px;color:#536760}
  .toc>li{break-inside:avoid;margin:6px 0}
  a{color:inherit;text-decoration:none}
 }
+
+/* 點選作答（期中頁） */
+.opts li.mc{cursor:pointer;border-radius:8px}.opts li.mc:hover{background:#f1f5f9}.opts li.is-key{background:#e3f4ea}.opts li.is-wrong{background:#fde8e6}.mc-fb{margin:8px 0;font-weight:700}
